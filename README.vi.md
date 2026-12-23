@@ -1,8 +1,8 @@
 # Xây dựng ứng dụng NLP dựa trên Transformer · NVIDIA DLI
 
-[English](README.md) · **Tiếng Việt** · **[✓ Kiểm chứng chứng chỉ](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Chứng chỉ PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf) · [Notebook & slide](workshop/README.vi.md)
+[English](README.md) · **Tiếng Việt** · **[Trang web](https://sylvandao.github.io/nvidia-transformer-nlp/?lang=vi)** · **[✓ Kiểm chứng chứng chỉ](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Chứng chỉ PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf) · [Notebook & slide](workshop/README.vi.md)
 
-Khoá học có đánh giá của NVIDIA Deep Learning Institute, đã hoàn thành, đi qua toàn bộ vòng đời của một mô hình ngôn ngữ Transformer. Khoá học giải thích cơ chế self-attention và vì sao tiền huấn luyện tự giám sát chuyển giao tốt. Một encoder BERT tiền huấn luyện được tinh chỉnh cho phân loại văn bản và nhận dạng thực thể có tên, rồi được xuất, tối ưu bằng TensorRT và phục vụ trực tiếp trên Triton Inference Server.
+Khoá học có đánh giá của NVIDIA Deep Learning Institute, đã hoàn thành, đi qua toàn bộ vòng đời của một mô hình ngôn ngữ Transformer. Khoá học giải thích cơ chế self-attention và vì sao tiền huấn luyện tự giám sát chuyển giao tốt. Các encoder BERT tiền huấn luyện được tinh chỉnh cho phân loại văn bản và nhận dạng thực thể có tên; sau đó một mô hình BERT được xuất, tối ưu bằng TensorRT và phục vụ trực tiếp trên Triton Inference Server.
 
 ![Từ self-attention đến máy chủ suy luận trực tiếp](assets/solution_vi.png)
 
@@ -26,8 +26,8 @@ Dòng "Access Expires 2027-06-01" trên chứng chỉ là thời hạn truy cậ
 | Phần | Thực hành |
 |---|---|
 | **1 · Giới thiệu Transformer** | Tự dựng kiến trúc Transformer bằng PyTorch · tính ma trận self-attention · dịch Anh sang Đức bằng Transformer tiền huấn luyện |
-| **2 · Tự giám sát, BERT và hơn thế** | Tiền huấn luyện masked language model, BERT, Megatron và các biến thể LLM · với NVIDIA NeMo: phân loại văn bản tóm tắt, nhận dạng tên bệnh trong văn bản, tăng độ chính xác bằng mô hình chuyên ngành |
-| **3 · Suy luận và triển khai** | Chuẩn bị mô hình để triển khai · tối ưu bằng NVIDIA TensorRT · triển khai trên NVIDIA Triton Inference Server và kiểm tra từ client |
+| **2 · Tự giám sát, BERT và hơn thế** | Tiền huấn luyện masked language model, BERT, Megatron và các biến thể LLM · với NVIDIA NeMo: phân loại tóm tắt PubMed thành ung thư, thần kinh hoặc khác; gán nhãn tên bệnh (IOB); thay bằng Megatron-BERT và BioMegatron chuyên ngành y sinh |
+| **3 · Suy luận và triển khai** | Xuất mô hình hỏi đáp BERT-Large (SQuAD) sang TorchScript và ONNX · chạy bằng TensorRT FP16 · phục vụ trên Triton với instance group và dynamic batching · đo độ trễ, đọc chỉ số Prometheus · gửi truy vấn từ client |
 | **Đánh giá** | Bài thi lập trình và trắc nghiệm, đạt để nhận chứng chỉ |
 
 Notebook và slide của phần 2 và 3: **[workshop/](workshop/README.vi.md)**. Đề cương theo [trang khoá học chính thức](https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-03+V3).
@@ -38,9 +38,9 @@ Notebook và slide của phần 2 và 3: **[workshop/](workshop/README.vi.md)**.
 |---|---|
 | Kiến trúc mô hình | Transformer encoder-decoder, multi-head self-attention, positional encoding, encoder kiểu BERT |
 | Học chuyển giao | Tiền huấn luyện tự giám sát, tinh chỉnh checkpoint có sẵn, mô hình chuyên ngành (văn bản y sinh) |
-| Bài toán NLP | Phân loại văn bản, phân loại token / nhận dạng thực thể (gán nhãn BIO), dịch chuỗi sang chuỗi |
-| Framework | PyTorch, pandas, NVIDIA NeMo |
-| Suy luận sản xuất | Xuất ONNX, tối ưu NVIDIA TensorRT, NVIDIA Triton Inference Server, gửi yêu cầu từ client và kiểm tra hiệu năng |
+| Bài toán NLP | Phân loại văn bản, phân loại token / nhận dạng thực thể (gán nhãn IOB), hỏi đáp trích xuất, dịch chuỗi sang chuỗi |
+| Framework | PyTorch, PyTorch Lightning, Hydra / OmegaConf, pandas, NVIDIA NeMo, TensorBoard |
+| Suy luận sản xuất | Xuất TorchScript và ONNX, TensorRT FP16, Triton Inference Server (model repository, instance group, dynamic batching), đo độ trễ, chỉ số Prometheus |
 | Hạ tầng tính toán | Huấn luyện và phục vụ có tăng tốc GPU trên máy chủ đám mây |
 
 ## Dự án liên quan
@@ -51,6 +51,6 @@ Notebook và slide của phần 2 và 3: **[workshop/](workshop/README.vi.md)**.
 
 ## Về kho mã này
 
-Kho mã này gồm chứng chỉ, tóm tắt chương trình học, notebook thực hành và slide trong [`workshop/`](workshop/README.vi.md), cùng hình tổng hợp một trang. Tài liệu khoá học © NVIDIA Deep Learning Institute; ghi công ở [`workshop/README.vi.md`](workshop/README.vi.md). Hình được vẽ từ `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, cần Chrome).
+Kho mã này gồm chứng chỉ, tóm tắt chương trình học, notebook thực hành và slide trong [`workshop/`](workshop/README.vi.md), cùng hình tổng hợp một trang. Tài liệu khoá học © NVIDIA Deep Learning Institute; ghi công ở [`workshop/README.vi.md`](workshop/README.vi.md). Hình được vẽ từ `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, cần Chrome). Trang web nằm trong `docs/` và được GitHub Pages phục vụ; `python tools/check_site.py` kiểm tra liên kết và bản dịch.
 
 NVIDIA, NeMo, TensorRT và Triton là nhãn hiệu của NVIDIA Corporation. Chứng chỉ do NVIDIA cấp; văn bản và công cụ trong kho mã theo giấy phép MIT.

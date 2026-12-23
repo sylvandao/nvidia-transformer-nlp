@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformer NLP · NVIDIA DLI · Sylvan (Tung) Dao</title>
+  <meta name="description" content="NVIDIA DLI Certificate of Competency: Building Transformer-Based Natural Language Processing Applications. Self-attention, BERT fine-tuning with NeMo, TensorRT and Triton serving. English and Vietnamese.">
+  <meta property="og:title" content="Transformer NLP · NVIDIA DLI · Sylvan Dao">
+  <meta property="og:description" content="From self-attention to a live inference server: BERT fine-tuning with NeMo for classification and NER, then TensorRT and Triton for serving.">
+  <meta property="og:image" content="https://sylvandao.github.io/nvidia-transformer-nlp/assets/img/solution_en.png">
+  <meta property="og:url" content="https://sylvandao.github.io/nvidia-transformer-nlp/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sylvandao.github.io/nvidia-transformer-nlp/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    .cert { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+    .cert img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; display: block; }
+    .cert .toolkit { grid-template-columns: 120px minmax(0, 1fr); }
+    .big-thumb { max-width: 560px; margin: 0 0 22px; }
+    .big-thumb .thumb { aspect-ratio: 16 / 9; }
+    .nb { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .nb li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--surface-1); }
+    .nb a { font-weight: 600; }
+    .nb span { display: block; color: var(--text-secondary); font-size: .88rem; margin-top: 2px; }
+    @media (max-width: 860px) { .cert { grid-template-columns: 1fr; } }
+  </style>
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://sylvandao.github.io/">Sylvan Dao <span data-i18n="brand.sub">/ Transformer NLP</span></a>
+    <nav class="links" aria-label="Site">
+      <a href="https://sylvandao.github.io/#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="https://sylvandao.github.io/" data-i18n="nav.about">About</a>
+      <a href="https://github.com/sylvandao/nvidia-transformer-nlp">GitHub</a>
+    </nav>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= LIST VIEW ================= -->
+  <div id="list-view" class="wrap layout">
+    <article class="content">
+      <p class="crumbs-top"><a href="https://sylvandao.github.io/#portfolio" data-i18n="nav.back">← Sylvan Dao · Portfolio</a></p>
+      <h1 class="page-title" data-i18n="list.title">Transformer NLP</h1>
+      <p class="intro" data-i18n="list.intro">The NVIDIA Deep Learning Institute workshop <i>Building Transformer-Based Natural Language Processing Applications</i>, completed with a Certificate of Competency. Three hands-on parts: the Transformer itself, fine-tuning BERT-family models with NeMo, and serving a model with TensorRT and Triton.</p>
+
+      <section class="cat" id="overview">
+        <h2 data-i18n="ov.title">Overview</h2>
+        <p class="cat-sub"><span data-i18n="ov.sub">NVIDIA DLI · course C-FX-03 · December 2024 · 8 hours · assessed</span> · <a href="https://github.com/sylvandao/nvidia-transformer-nlp">GitHub ↗</a></p>
+        <figure class="synth">
+          <a class="fig" href="assets/img/solution_en.png" data-src-en="assets/img/solution_en.png" data-src-vi="assets/img/solution_vi.png">
+            <img src="assets/img/solution_en.png" data-src-en="assets/img/solution_en.png" data-src-vi="assets/img/solution_vi.png" alt="From self-attention to a live inference server: four steps, the fine-tune and serve pipeline, and the proof of competency" width="1600" height="1030">
+          </a>
+          <figcaption data-i18n="ov.cap">The workshop on one page: four steps, the fine-tune and serve pipeline, and the proof of competency. Click to enlarge.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cat" id="certificate">
+        <h2 data-i18n="cert.title">Certificate</h2>
+        <p class="cat-sub" data-i18n="cert.sub">Issued by NVIDIA after a skills-based coding assessment. Verifiable online.</p>
+        <div class="cert">
+          <figure class="synth" style="margin:0">
+            <a class="fig" href="assets/img/certificate.png"><img src="assets/img/certificate.png" alt="NVIDIA DLI Certificate of Competency awarded to Tung Dao for Building Transformer-Based Natural Language Processing Applications" width="1600" height="1450" loading="lazy"></a>
+          </figure>
+          <div>
+            <dl class="toolkit">
+              <dt data-i18n="cert.k1">Credential</dt><dd data-i18n="cert.v1">NVIDIA DLI Certificate of Competency</dd>
+              <dt data-i18n="cert.k2">Awarded to</dt><dd>Tung Dao</dd>
+              <dt data-i18n="cert.k3">Issued</dt><dd data-i18n="cert.v3">26 December 2024</dd>
+              <dt data-i18n="cert.k4">ID</dt><dd><code>HNF0xrWARqCvzohGQEeV_Q</code></dd>
+              <dt data-i18n="cert.k5">Assessment</dt><dd data-i18n="cert.v5">Build an NLP task with a neural-module pipeline and train it, plus concept questions</dd>
+            </dl>
+            <div class="links-row">
+              <a href="https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q" data-i18n="cert.verify">Verify on learn.nvidia.com ↗</a>
+              <a href="assets/certificate.pdf" data-i18n="cert.pdf">Certificate (PDF)</a>
+            </div>
+            <p class="muted" style="font-size:.86rem;margin-top:14px" data-i18n="cert.note">"Access Expires 2027-06-01" on the certificate refers to access to the course platform, not to the credential.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat" id="labs">
+        <h2 data-i18n="labs.title">Labs</h2>
+        <p class="cat-sub" data-i18n="labs.sub">Three parts. Open one for what was built and its notebooks.</p>
+        <div class="cards">
+          <a class="pcard" href="#p1">
+            <div class="thumb" data-thumb="p1" aria-hidden="true"></div>
+            <h3><span class="num">1</span> <span class="t" data-i18n="p1.t">The Transformer, from scratch</span></h3>
+            <p data-i18n="p1.tag">PyTorch · Self-attention · Encoder-decoder · EN → DE</p>
+          </a>
+          <a class="pcard" href="#p2">
+            <div class="thumb" data-thumb="p2" aria-hidden="true"></div>
+            <h3><span class="num">2</span> <span class="t" data-i18n="p2.t">BERT fine-tuning with NeMo</span></h3>
+            <p data-i18n="p2.tag">Text classification · NER · Megatron-BERT · BioMegatron</p>
+          </a>
+          <a class="pcard" href="#p3">
+            <div class="thumb" data-thumb="p3" aria-hidden="true"></div>
+            <h3><span class="num">3</span> <span class="t" data-i18n="p3.t">Serving with TensorRT and Triton</span></h3>
+            <p data-i18n="p3.tag">TorchScript · ONNX · TensorRT FP16 · Dynamic batching</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="cat" id="toolkit">
+        <h2 data-i18n="tk.title">Toolkit</h2>
+        <dl class="toolkit">
+          <dt data-i18n="tk.models">Models</dt><dd>Transformer encoder-decoder · BERT · Megatron-BERT 345M · BioMegatron 345M · BERT-Large (SQuAD)</dd>
+          <dt data-i18n="tk.tasks">NLP tasks</dt><dd data-i18n="tk.tasksv">Translation · text classification · named-entity recognition (IOB) · extractive question answering</dd>
+          <dt data-i18n="tk.train">Training</dt><dd>PyTorch · PyTorch Lightning · NVIDIA NeMo · Hydra / OmegaConf · TensorBoard · pandas</dd>
+          <dt data-i18n="tk.serve">Serving</dt><dd>TorchScript · ONNX · TensorRT FP16 · Triton Inference Server · Prometheus metrics</dd>
+          <dt data-i18n="tk.compute">Compute</dt><dd data-i18n="tk.computev">GPU-accelerated cloud server</dd>
+        </dl>
+      </section>
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title" data-i18n="toc.title">On this page</p>
+      <ul>
+        <li><a href="#overview" data-cat data-i18n="ov.title">Overview</a></li>
+        <li><a href="#certificate" data-cat data-i18n="cert.title">Certificate</a></li>
+        <li><a href="#labs" data-cat data-i18n="labs.title">Labs</a></li>
+        <li><a href="#toolkit" data-cat data-i18n="tk.title">Toolkit</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- ================= DETAIL VIEW ================= -->
+  <div id="detail-view" hidden>
+    <div class="wrap crumbs"><a href="#top" data-i18n="nav.all">← All labs</a> <span class="muted" data-i18n="nav.here">/ Transformer NLP</span></div>
+
+    <section class="project" id="p1"><div class="wrap">
+      <div class="project-head">
+        <div>
+          <div class="eyebrow" data-i18n="p1.eye">Part 1 · Introduction to Transformers</div>
+          <h2 data-i18n="p1.h">The Transformer, built from its parts</h2>
+          <p class="muted" data-i18n="p1.lead">The lecture traces NLP from word embeddings and recurrent networks to attention. The lab then assembles the Transformer in PyTorch, calculates the self-attention matrix and uses a pretrained model to translate English into German.</p>
+          <div class="links-row">
+            <a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/slides/transformers-and-their-deployment.pdf" data-i18n="l.slides">Lecture slides (PDF) ↗</a>
+          </div>
+        </div>
+        <div>
+          <p class="mini" data-i18n="built">What was built</p>
+          <ul data-i18n="p1.built"><li>The Transformer architecture, assembled in PyTorch</li><li>The self-attention matrix, calculated step by step</li><li>English → German translation with a pretrained Transformer</li><li>Background from the lecture: word embeddings and recurrent networks, and why attention replaced them</li></ul>
+        </div>
+      </div>
+      <div class="big-thumb"><div class="thumb" data-thumb="p1" aria-hidden="true"></div></div>
+      <div class="gwp">
+        <h3 data-i18n="nbs">Notebooks</h3>
+        <p class="muted" data-i18n="p1.nb">This part ran as a guided tutorial in class; its material is in the lecture slides.</p>
+      </div>
+    </div></section>
+
+    <section class="project" id="p2"><div class="wrap">
+      <div class="project-head">
+        <div>
+          <div class="eyebrow" data-i18n="p2.eye">Part 2 · Self-supervision, BERT and beyond</div>
+          <h2 data-i18n="p2.h">Fine-tuning BERT-family models for medical text with NeMo</h2>
+          <p class="muted" data-i18n="p2.lead">Both tasks use the NCBI-disease corpus of 793 annotated PubMed abstracts. A pretrained encoder learns a task through a small head: one label per abstract for classification, one label per token for named-entity recognition. General and biomedical checkpoints are then compared.</p>
+          <div class="links-row">
+            <a href="https://github.com/sylvandao/nvidia-transformer-nlp/tree/main/workshop/part2-bert-nemo" data-i18n="l.nbs">Notebooks on GitHub ↗</a>
+            <a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/slides/part2-self-supervision-bert.pptx" data-i18n="l.pptx">Slides (PPTX) ↗</a>
+          </div>
+        </div>
+        <div>
+          <p class="mini" data-i18n="built">What was built</p>
+          <ul data-i18n="p2.built"><li>A three-class abstract classifier: cancer, neurological or other</li><li>A disease-name tagger trained on IOB labels</li><li>Experiments run from the command line with Hydra configs and tracked in TensorBoard</li><li>The same tasks with Megatron-BERT 345M and the biomedical BioMegatron 345M</li></ul>
+        </div>
+      </div>
+      <div class="big-thumb"><div class="thumb" data-thumb="p2" aria-hidden="true"></div></div>
+      <div class="gwp">
+        <h3 data-i18n="nbs">Notebooks</h3>
+        <ul class="nb" data-i18n="p2.nblist">
+          <li><a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/part2-bert-nemo/010_ExploreData.ipynb">010 · Explore the data</a><span>The annotated corpus, the classification set and the IOB-tagged NER set.</span></li>
+          <li><a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/part2-bert-nemo/020_TextClassification.ipynb">020 · Text classification</a><span>NeMo from the command line, TensorBoard, Megatron-BERT, then a PyTorch Lightning training loop and live queries.</span></li>
+          <li><a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/part2-bert-nemo/030_NamedEntityRecognition.ipynb">030 · Named-entity recognition</a><span><code>bert-base-cased</code>, then BioMegatron; evaluation and inference.</span></li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section class="project" id="p3"><div class="wrap">
+      <div class="project-head">
+        <div>
+          <div class="eyebrow" data-i18n="p3.eye">Part 3 · Inference and deployment</div>
+          <h2 data-i18n="p3.h">Serving a BERT-Large question-answering model with TensorRT and Triton</h2>
+          <p class="muted" data-i18n="p3.lead">A BERT-Large checkpoint fine-tuned on SQuAD is exported, made faster and put behind Triton Inference Server. Each step is measured: latency per export format, the effect of concurrency and batching, and the server's own metrics.</p>
+          <div class="links-row">
+            <a href="https://github.com/sylvandao/nvidia-transformer-nlp/tree/main/workshop/part3-triton-deployment" data-i18n="l.nbs">Notebooks on GitHub ↗</a>
+            <a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/slides/part3-deploy-triton.pptx" data-i18n="l.pptx">Slides (PPTX) ↗</a>
+          </div>
+        </div>
+        <div>
+          <p class="mini" data-i18n="built">What was built</p>
+          <ul data-i18n="p3.built"><li>TorchScript and ONNX exports in a Triton model repository</li><li>TensorRT FP16 execution, compared against the plain exports</li><li>Instance groups for concurrent execution and dynamic batching</li><li>A client that sends a question with its context and decodes the answer span</li></ul>
+        </div>
+      </div>
+      <div class="big-thumb"><div class="thumb" data-thumb="p3" aria-hidden="true"></div></div>
+      <div class="gwp">
+        <h3 data-i18n="nbs">Notebooks</h3>
+        <ul class="nb" data-i18n="p3.nblist">
+          <li><a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/part3-triton-deployment/010_ExportingTheModel.ipynb">010 · Exporting the model</a><span>TorchScript, ONNX and ONNX-TensorRT FP16, with a latency comparison.</span></li>
+          <li><a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/part3-triton-deployment/020_HostingTheModel.ipynb">020 · Hosting the model</a><span>Instance groups, scheduling strategies and dynamic batching.</span></li>
+          <li><a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/part3-triton-deployment/030_ServerPerformance.ipynb">030 · Server performance</a><span>Profiling under load and reading Prometheus metrics.</span></li>
+          <li><a href="https://github.com/sylvandao/nvidia-transformer-nlp/blob/main/workshop/part3-triton-deployment/040_UsingTheModel.ipynb">040 · Using the model</a><span>Building the request, calling the inference API, post-processing the answer.</span></li>
+        </ul>
+      </div>
+    </div></section>
+
+    <div class="wrap"><nav class="pager" id="pager" aria-label="Previous and next lab"></nav></div>
+  </div>
+</main>
+
+<dialog id="lightbox" aria-label="Figure"><figure><img alt=""><figcaption></figcaption></figure></dialog>
+
+<footer><div class="wrap">
+  <span>© <span id="year">2026</span> Tung (Sylvan) Dao · <a href="https://sylvandao.github.io/">sylvandao.github.io</a> · <a href="https://www.linkedin.com/in/sylvandao/">LinkedIn</a> · <a href="https://github.com/sylvandao">GitHub</a></span>
+  <span data-i18n="footer.note">Course outline and lab materials © NVIDIA Deep Learning Institute. Hosted free on GitHub Pages.</span>
+</div></footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/thumbs.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -65,7 +65,7 @@
       <div class="rowlabel" data-k="plain">In plain words</div>
       <div class="plain" data-k="p3">Adapt one pretrained model to sort medical abstracts by topic and to find disease names inside sentences.</div>
       <div class="rowlabel" data-k="hood">Under the hood</div>
-      <div class="hood" data-k="h3"><p>Text classification of abstracts</p><p>Named-entity recognition: diseases</p><p>Accuracy lifted by domain models</p><p>PyTorch, pandas, NeMo</p></div>
+      <div class="hood" data-k="h3"><p>Abstracts: cancer / neurological / other</p><p>NER: disease names, IOB tags</p><p>Domain model: BioMegatron 345M</p><p>NeMo, PyTorch Lightning, Hydra</p></div>
     </div>
     <div class="step">
       <div class="step-top"><div class="dot">4</div></div>
@@ -73,7 +73,7 @@
       <div class="rowlabel" data-k="plain">In plain words</div>
       <div class="plain" data-k="p4">Turn the trained model into a fast service that any application can call, and measure how it performs.</div>
       <div class="rowlabel" data-k="hood">Under the hood</div>
-      <div class="hood" data-k="h4"><p>Export the NER model to ONNX</p><p>Optimise it with TensorRT</p><p>Serve it on Triton Inference Server</p><p>Query from a client, check performance</p></div>
+      <div class="hood" data-k="h4"><p>BERT-Large QA → TorchScript, ONNX</p><p>TensorRT FP16 execution</p><p>Triton: instance groups, dynamic batching</p><p>Latency profiling, Prometheus metrics</p></div>
     </div>
   </div>
 
@@ -81,9 +81,9 @@
 
   <div class="bottom">
     <div>
-      <h3 data-k="b1">One pretrained encoder, two task heads, one inference server</h3>
+      <h3 data-k="b1">Fine-tune with NeMo, then serve with Triton</h3>
       <svg width="760" height="250" viewBox="0 0 760 250" id="flow"></svg>
-      <p class="note" data-k="note">Pre-training does the heavy lifting once; each task adds only a small head. Export and TensorRT optimisation then make the same model fast enough to serve live.</p>
+      <p class="note" data-k="note">Pre-training does the heavy lifting once; each task adds only a small head. For serving, a question-answering BERT-Large is exported, optimised with TensorRT and put behind Triton.</p>
     </div>
     <div>
       <h3 data-k="b2">Proof of competency</h3>
@@ -110,10 +110,10 @@ const VI = {
   p4: 'Biến mô hình đã huấn luyện thành dịch vụ nhanh mà ứng dụng nào cũng gọi được, và đo hiệu năng của nó.',
   h1: '<p>Tự dựng Transformer bằng PyTorch</p><p>Tự tính ma trận self-attention</p><p>Multi-head attention, encoder-decoder</p><p>Dịch Anh → Đức bằng mô hình có sẵn</p>',
   h2: '<p>Tiền huấn luyện masked language model</p><p>BERT, Megatron và các biến thể LLM</p><p>Checkpoint chuyên ngành</p><p>Neural module của NVIDIA NeMo</p>',
-  h3: '<p>Phân loại văn bản tóm tắt</p><p>Nhận dạng thực thể: tên bệnh</p><p>Tăng độ chính xác bằng mô hình chuyên ngành</p><p>PyTorch, pandas, NeMo</p>',
-  h4: '<p>Xuất mô hình NER sang ONNX</p><p>Tối ưu bằng TensorRT</p><p>Phục vụ trên Triton Inference Server</p><p>Gọi từ client, kiểm tra hiệu năng</p>',
-  b1: 'Một encoder tiền huấn luyện, hai đầu tác vụ, một máy chủ suy luận',
-  note: 'Tiền huấn luyện làm phần việc nặng một lần; mỗi tác vụ chỉ thêm một đầu nhỏ. Xuất mô hình và tối ưu TensorRT giúp chính mô hình đó đủ nhanh để phục vụ trực tiếp.',
+  h3: '<p>Tóm tắt: ung thư / thần kinh / khác</p><p>NER: tên bệnh, nhãn IOB</p><p>Mô hình chuyên ngành: BioMegatron 345M</p><p>NeMo, PyTorch Lightning, Hydra</p>',
+  h4: '<p>BERT-Large QA → TorchScript, ONNX</p><p>Chạy TensorRT FP16</p><p>Triton: instance group, dynamic batching</p><p>Đo độ trễ, chỉ số Prometheus</p>',
+  b1: 'Tinh chỉnh bằng NeMo, rồi phục vụ bằng Triton',
+  note: 'Tiền huấn luyện làm phần việc nặng một lần; mỗi tác vụ chỉ thêm một đầu nhỏ. Khi phục vụ, một BERT-Large hỏi đáp được xuất, tối ưu bằng TensorRT và đặt sau Triton.',
   b2: 'Bằng chứng năng lực',
   f1b: 'Chứng chỉ', f1: 'Chứng chỉ Năng lực NVIDIA DLI, cấp cho Tung Dao ngày 26/12/2024.',
   f2b: 'Bài thi lập trình', f2: 'Đánh giá kỹ năng: xây dựng một bài toán NLP với pipeline neural module và huấn luyện, kèm câu hỏi khái niệm.',
@@ -126,41 +126,49 @@ if (vi) {
   document.documentElement.lang = 'vi';
   document.querySelectorAll('[data-k]').forEach((el) => { if (VI[el.dataset.k]) el.innerHTML = VI[el.dataset.k]; });
 }
-// Flow diagram: tokens -> encoder -> two heads -> ONNX -> TensorRT -> Triton -> client
+// Flow diagram: row 1 = Part 2 fine-tuning, row 2 = Part 3 serving
 (function () {
   const L = vi ? {
-    tok: 'Câu đầu vào', enc: 'Encoder BERT', encs: 'tiền huấn luyện', cls: 'Đầu [CLS]', clss: 'chủ đề tóm tắt', ner: 'Đầu theo token', ners: 'tên bệnh: B / I / O',
-    onnx: 'ONNX', trt: 'TensorRT', tri: 'Triton', app: 'Ứng dụng', train: 'huấn luyện (NeMo)', serve: 'triển khai',
+    r1: 'Tinh chỉnh (NeMo)', r2: 'Phục vụ (Triton)', tok: 'Văn bản y khoa', enc: 'BERT / Megatron', encs: 'tiền huấn luyện',
+    cls: 'Đầu [CLS]', clss: 'ung thư / thần kinh / khác', ner: 'Đầu theo token', ners: 'tên bệnh: B / I / O',
+    qa: 'BERT-Large QA', qas: 'tinh chỉnh trên SQuAD', ex: 'TorchScript / ONNX', exs: 'xuất mô hình', trt: 'TensorRT', trts: 'FP16',
+    tri: 'Triton', tris: 'dynamic batching', app: 'Client', apps: 'câu hỏi → câu trả lời',
   } : {
-    tok: 'Input text', enc: 'BERT encoder', encs: 'pretrained', cls: '[CLS] head', clss: 'abstract topic', ner: 'Token head', ners: 'disease: B / I / O',
-    onnx: 'ONNX', trt: 'TensorRT', tri: 'Triton', app: 'Client app', train: 'train (NeMo)', serve: 'deploy',
+    r1: 'Fine-tune (NeMo)', r2: 'Serve (Triton)', tok: 'Medical text', enc: 'BERT / Megatron', encs: 'pretrained',
+    cls: '[CLS] head', clss: 'cancer / neuro / other', ner: 'Token head', ners: 'disease: B / I / O',
+    qa: 'BERT-Large QA', qas: 'fine-tuned on SQuAD', ex: 'TorchScript / ONNX', exs: 'export', trt: 'TensorRT', trts: 'FP16',
+    tri: 'Triton', tris: 'dynamic batching', app: 'Client', apps: 'question → answer',
   };
   const BLUE = '#257de0', SOFT = '#e6f0fc', GREEN = '#76b900', GSOFT = '#f4fae9', INK = '#191919', INK2 = '#666', LINE = '#c8c8c8';
   const box = (x, y, w, h, t, s, fill, stroke) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
-    + `<text x="${x + w / 2}" y="${y + (s ? h / 2 - 8 : h / 2)}" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="700" fill="${INK}">${t}</text>`
-    + (s ? `<text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="${INK2}">${s}</text>` : '');
+    + `<text x="${x + w / 2}" y="${y + (s ? h / 2 - 9 : h / 2)}" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="700" fill="${INK}">${t}</text>`
+    + (s ? `<text x="${x + w / 2}" y="${y + h / 2 + 11}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="${INK2}">${s}</text>` : '');
   const arrow = (x1, y1, x2, y2) => {
     const a = Math.atan2(y2 - y1, x2 - x1), ex = x2 - 8 * Math.cos(a), ey = y2 - 8 * Math.sin(a);
     return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${LINE}" stroke-width="2"/>`
       + `<path d="M${x2},${y2} l-9,-5 v10 z" transform="rotate(${a * 180 / Math.PI},${x2},${y2})" fill="${LINE}"/>`;
   };
+  const tag = (y, t) => `<text x="0" y="${y}" font-size="13" font-weight="700" fill="${INK2}">${t}</text>`;
   let s = '';
-  s += box(0, 92, 110, 56, L.tok, '', '#fff', LINE);
-  s += arrow(110, 120, 140, 120);
-  s += box(140, 80, 140, 80, L.enc, L.encs, SOFT, BLUE);
-  s += arrow(280, 105, 320, 52) + arrow(280, 135, 320, 188);
-  s += box(320, 22, 150, 60, L.cls, L.clss, '#fff', BLUE);
-  s += box(320, 158, 150, 60, L.ner, L.ners, '#fff', BLUE);
-  s += `<text x="395" y="122" text-anchor="middle" font-size="13" fill="${INK2}" dominant-baseline="middle">${L.train}</text>`;
-  s += arrow(470, 188, 505, 188);
-  s += box(505, 166, 70, 44, L.onnx, '', GSOFT, GREEN);
-  s += arrow(575, 188, 600, 188);
-  s += box(600, 166, 80, 44, L.trt, '', GSOFT, GREEN);
-  s += arrow(640, 166, 640, 128);
-  s += box(590, 84, 100, 44, L.tri, '', GSOFT, GREEN);
-  s += arrow(640, 84, 640, 52);
-  s += box(590, 8, 100, 44, L.app, '', '#fff', LINE);
-  s += `<text x="705" y="140" font-size="13" fill="${INK2}" dominant-baseline="middle">${L.serve}</text>`;
+  s += tag(12, L.r1);
+  s += box(0, 50, 120, 52, L.tok, '', '#fff', LINE);
+  s += arrow(120, 76, 160, 76);
+  s += box(160, 46, 160, 60, L.enc, L.encs, SOFT, BLUE);
+  s += arrow(320, 66, 380, 42) + arrow(320, 86, 380, 110);
+  s += box(380, 20, 200, 48, L.cls, L.clss, '#fff', BLUE);
+  s += box(380, 86, 200, 48, L.ner, L.ners, '#fff', BLUE);
+  s += `<line x1="0" x2="760" y1="152" y2="152" stroke="#e3e3de"/>`;
+  s += tag(176, L.r2);
+  const y = 192, h = 54, m = y + h / 2;
+  s += box(0, y, 140, h, L.qa, L.qas, SOFT, BLUE);
+  s += arrow(140, m, 166, m);
+  s += box(166, y, 150, h, L.ex, L.exs, GSOFT, GREEN);
+  s += arrow(316, m, 342, m);
+  s += box(342, y, 110, h, L.trt, L.trts, GSOFT, GREEN);
+  s += arrow(452, m, 478, m);
+  s += box(478, y, 130, h, L.tri, L.tris, GSOFT, GREEN);
+  s += arrow(608, m, 634, m);
+  s += box(634, y, 126, h, L.app, L.apps, '#fff', LINE);
   document.getElementById('flow').innerHTML = s;
 })();
 </script>

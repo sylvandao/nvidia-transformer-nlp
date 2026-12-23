@@ -1,8 +1,8 @@
 # Building Transformer-Based NLP Applications · NVIDIA DLI
 
-**English** · [Tiếng Việt](README.vi.md) · **[✓ Verify the certificate](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Certificate PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf) · [Lab notebooks & slides](workshop/)
+**English** · [Tiếng Việt](README.vi.md) · **[Website](https://sylvandao.github.io/nvidia-transformer-nlp/)** · **[✓ Verify the certificate](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Certificate PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf) · [Lab notebooks & slides](workshop/)
 
-A completed, assessed NVIDIA Deep Learning Institute workshop on the full life of a Transformer language model: how self-attention works, why self-supervised pre-training transfers, how one pretrained BERT encoder is fine-tuned for text classification and named-entity recognition, and how the result is exported, optimised with TensorRT and served live on Triton Inference Server.
+A completed, assessed NVIDIA Deep Learning Institute workshop on the full life of a Transformer language model: how self-attention works, why self-supervised pre-training transfers, how pretrained BERT encoders are fine-tuned for text classification and named-entity recognition, and how a BERT model is exported, optimised with TensorRT and served live on Triton Inference Server.
 
 ![From self-attention to a live inference server](assets/solution_en.png)
 
@@ -26,8 +26,8 @@ The "Access Expires 2027-06-01" tag printed on the certificate refers to access 
 | Part | Hands-on work |
 |---|---|
 | **1 · Introduction to Transformers** | Build the Transformer architecture in PyTorch · calculate the self-attention matrix · translate English to German with a pretrained Transformer |
-| **2 · Self-supervision, BERT and beyond** | Masked-language-model pre-training, BERT, Megatron and LLM variants · with NVIDIA NeMo: classify abstracts, recognise disease names in text, improve accuracy with domain-specific models |
-| **3 · Inference and deployment** | Prepare the model for deployment · optimise it with NVIDIA TensorRT · deploy it on NVIDIA Triton Inference Server and test it from a client |
+| **2 · Self-supervision, BERT and beyond** | Masked-language-model pre-training, BERT, Megatron and LLM variants · with NVIDIA NeMo: classify PubMed abstracts as cancer, neurological or other; tag disease names (IOB); swap in Megatron-BERT and the biomedical BioMegatron |
+| **3 · Inference and deployment** | Export a BERT-Large question-answering model (SQuAD) to TorchScript and ONNX · run it with TensorRT FP16 · serve it on Triton with instance groups and dynamic batching · profile latency, read Prometheus metrics · query it from a client |
 | **Assessment** | Coding assessment and multiple-choice questions, passed for the certificate |
 
 Notebooks and slides for parts 2 and 3: **[workshop/](workshop/)**. Outline as published on the [official course page](https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-03+V3).
@@ -38,9 +38,9 @@ Notebooks and slides for parts 2 and 3: **[workshop/](workshop/)**. Outline as p
 |---|---|
 | Model architecture | Transformer encoder-decoder, multi-head self-attention, positional encoding, BERT-style encoders |
 | Transfer learning | Self-supervised pre-training, fine-tuning pretrained checkpoints, domain-specific models (biomedical text) |
-| NLP tasks | Text classification, token classification / named-entity recognition (BIO tagging), sequence-to-sequence translation |
-| Frameworks | PyTorch, pandas, NVIDIA NeMo |
-| Production inference | ONNX export, NVIDIA TensorRT optimisation, NVIDIA Triton Inference Server, client requests and performance checks |
+| NLP tasks | Text classification, token classification / named-entity recognition (IOB tagging), extractive question answering, sequence-to-sequence translation |
+| Frameworks | PyTorch, PyTorch Lightning, Hydra / OmegaConf, pandas, NVIDIA NeMo, TensorBoard |
+| Production inference | TorchScript and ONNX export, TensorRT FP16, Triton Inference Server (model repository, instance groups, dynamic batching), latency profiling, Prometheus metrics |
 | Compute | GPU-accelerated training and serving on a cloud server |
 
 ## Related work
@@ -51,6 +51,6 @@ Notebooks and slides for parts 2 and 3: **[workshop/](workshop/)**. Outline as p
 
 ## About this repository
 
-This repository holds the certificate, a summary of the curriculum, the workshop's lab notebooks and slides in [`workshop/`](workshop/), and the one-page synthesis image. Workshop materials © NVIDIA Deep Learning Institute; credits are in [`workshop/README.md`](workshop/README.md). The image is drawn from `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, needs Chrome).
+This repository holds the certificate, a summary of the curriculum, the workshop's lab notebooks and slides in [`workshop/`](workshop/), and the one-page synthesis image. Workshop materials © NVIDIA Deep Learning Institute; credits are in [`workshop/README.md`](workshop/README.md). The image is drawn from `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, needs Chrome). The website lives in `docs/` and is served by GitHub Pages; `python tools/check_site.py` checks its links and translations.
 
 NVIDIA, NeMo, TensorRT and Triton are trademarks of NVIDIA Corporation. The certificate is issued by NVIDIA; repository text and tooling are MIT-licensed.

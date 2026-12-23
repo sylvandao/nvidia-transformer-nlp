@@ -11,18 +11,18 @@ Cả hai bài toán dùng [bộ dữ liệu NCBI-disease](https://www.ncbi.nlm.n
 | Notebook | Nội dung |
 |---|---|
 | [000 · Giới thiệu](part2-bert-nemo/000_Introduction.ipynb) | Tổng quan: học chuyển giao từ mô hình ngôn ngữ Transformer tiền huấn luyện |
-| [010 · Khám phá dữ liệu](part2-bert-nemo/010_ExploreData.ipynb) | Kho văn bản gán nhãn, tập dữ liệu phân loại và tập NER định dạng BIO |
-| [020 · Phân loại văn bản](part2-bert-nemo/020_TextClassification.ipynb) | Tinh chỉnh BERT bằng NeMo để phân loại tóm tắt theo chủ đề |
-| [030 · Nhận dạng thực thể](part2-bert-nemo/030_NamedEntityRecognition.ipynb) | Tinh chỉnh bộ phân loại token để gán nhãn tên bệnh, rồi so sánh với checkpoint chuyên ngành y sinh |
+| [010 · Khám phá dữ liệu](part2-bert-nemo/010_ExploreData.ipynb) | Kho văn bản gán nhãn, tập tóm tắt ba lớp (ung thư, thần kinh, khác) và tập NER định dạng IOB |
+| [020 · Phân loại văn bản](part2-bert-nemo/020_TextClassification.ipynb) | Tinh chỉnh BERT bằng NeMo từ dòng lệnh (cấu hình Hydra), theo dõi bằng TensorBoard, thay bằng Megatron-BERT 345M, rồi huấn luyện và truy vấn mô hình trong Python với PyTorch Lightning |
+| [030 · Nhận dạng thực thể](part2-bert-nemo/030_NamedEntityRecognition.ipynb) | Tinh chỉnh `bert-base-cased` để gán nhãn tên bệnh, rồi huấn luyện lại với BioMegatron 345M chuyên ngành y sinh, đánh giá và chạy suy luận |
 
 ## Phần 3 · Suy luận và triển khai (TensorRT, Triton)
 
 | Notebook | Nội dung |
 |---|---|
-| [010 · Xuất mô hình](part3-triton-deployment/010_ExportingTheModel.ipynb) | Xuất mô hình đã huấn luyện sang ONNX và TensorRT |
-| [020 · Phục vụ mô hình](part3-triton-deployment/020_HostingTheModel.ipynb) | Viết cấu hình mô hình và phục vụ trên Triton Inference Server |
-| [030 · Hiệu năng máy chủ](part3-triton-deployment/030_ServerPerformance.ipynb) | Đo độ trễ và thông lượng bằng công cụ phân tích hiệu năng của Triton |
-| [040 · Sử dụng mô hình](part3-triton-deployment/040_UsingTheModel.ipynb) | Gọi mô hình đang chạy từ client Python |
+| [010 · Xuất mô hình](part3-triton-deployment/010_ExportingTheModel.ipynb) | Xuất mô hình hỏi đáp BERT-Large (tinh chỉnh trên SQuAD) sang TorchScript và ONNX, rồi bật TensorRT FP16 và so sánh độ trễ |
+| [020 · Phục vụ mô hình](part3-triton-deployment/020_HostingTheModel.ipynb) | Cấu hình Triton: chạy song song bằng instance group, chiến lược lập lịch và dynamic batching |
+| [030 · Hiệu năng máy chủ](part3-triton-deployment/030_ServerPerformance.ipynb) | Đo hiệu năng máy chủ khi có tải và đọc chỉ số Prometheus (số lần suy luận, công suất GPU) |
+| [040 · Sử dụng mô hình](part3-triton-deployment/040_UsingTheModel.ipynb) | Chuẩn bị yêu cầu, gọi API suy luận và xử lý câu trả lời cho bài toán hỏi đáp |
 
 ## Slide
 

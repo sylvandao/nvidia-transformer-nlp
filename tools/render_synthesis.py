@@ -1,4 +1,5 @@
-"""Render tools/synthesis/solution.html to assets/solution_{en,vi}.png (3200x2060) with headless Chrome.
+"""Render tools/synthesis/solution.html to assets/solution_{en,vi}.png (3200x2060) with headless Chrome,
+and copy them to docs/assets/img/ for the website.
 
 Usage: python tools/render_synthesis.py
 """
@@ -25,7 +26,8 @@ def main() -> None:
         subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         "--window-size=1600,1030", "--force-device-scale-factor=2",
                         f"--screenshot={out}", url], check=True, capture_output=True)
-        print("wrote", out.relative_to(ROOT))
+        shutil.copy(out, ROOT / "docs" / "assets" / "img" / out.name)
+        print("wrote", out.relative_to(ROOT), "+ docs copy")
 
 
 if __name__ == "__main__":
