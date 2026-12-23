@@ -1,0 +1,56 @@
+# Building Transformer-Based NLP Applications · NVIDIA DLI
+
+**English** · [Tiếng Việt](README.vi.md) · **[✓ Verify the certificate](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Certificate PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf)
+
+A completed, assessed NVIDIA Deep Learning Institute workshop on the full life of a Transformer language model: how self-attention works, why self-supervised pre-training transfers, how one pretrained BERT encoder is fine-tuned for text classification and named-entity recognition, and how the result is exported, optimised with TensorRT and served live on Triton Inference Server.
+
+![From self-attention to a live inference server](assets/solution_en.png)
+
+## Certificate
+
+<a href="https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q"><img src="certificate/nvidia-dli-transformer-nlp-certificate.png" alt="NVIDIA DLI Certificate of Competency: Building Transformer-Based Natural Language Processing Applications" width="560"></a>
+
+| | |
+|---|---|
+| Credential | NVIDIA DLI **Certificate of Competency** |
+| Workshop | Building Transformer-Based Natural Language Processing Applications (course C-FX-03) |
+| Awarded to | Tung Dao |
+| Issued | 26 December 2024 |
+| Certification ID | `HNF0xrWARqCvzohGQEeV_Q` · [verify on learn.nvidia.com](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q) |
+| Assessment | Skills-based coding assessment (build an NLP task with a neural-module pipeline and training) plus concept questions |
+
+The "Access Expires 2027-06-01" tag printed on the certificate refers to access to the course platform. A PDF copy of the certificate is kept in [`certificate/`](certificate/) so the credential stays viewable either way.
+
+## What the workshop covered
+
+| Part | Hands-on work |
+|---|---|
+| **1 · Introduction to Transformers** | Build the Transformer architecture in PyTorch · calculate the self-attention matrix · translate English to German with a pretrained Transformer |
+| **2 · Self-supervision, BERT and beyond** | Masked-language-model pre-training, BERT, Megatron and LLM variants · with NVIDIA NeMo: classify abstracts, recognise disease names in text, improve accuracy with domain-specific models |
+| **3 · Inference and deployment** | Prepare the model for deployment · optimise it with NVIDIA TensorRT · deploy it on NVIDIA Triton Inference Server and test it from a client |
+| **Assessment** | Coding assessment and multiple-choice questions, passed for the certificate |
+
+Outline as published on the [official course page](https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-03+V3).
+
+## Skills on show
+
+| Area | Skills |
+|---|---|
+| Model architecture | Transformer encoder-decoder, multi-head self-attention, positional encoding, BERT-style encoders |
+| Transfer learning | Self-supervised pre-training, fine-tuning pretrained checkpoints, domain-specific models (biomedical text) |
+| NLP tasks | Text classification, token classification / named-entity recognition (BIO tagging), sequence-to-sequence translation |
+| Frameworks | PyTorch, pandas, NVIDIA NeMo |
+| Production inference | ONNX export, NVIDIA TensorRT optimisation, NVIDIA Triton Inference Server, client requests and performance checks |
+| Compute | GPU-accelerated training and serving on a cloud server |
+
+## Related work
+
+- [Llama 3.1 legal summarisation with QLoRA](https://github.com/sylvandao/llama31-legal-summarization-qlora): parameter-efficient fine-tuning of a modern decoder-only Transformer.
+- [Cloud Run AI Agents](https://github.com/sylvandao/cloud-run-ai-agents): Gemini agents, RAG and MCP tools deployed as live services.
+- [Financial Engineering](https://github.com/sylvandao/wqu-financial-engineering): LSTM and CNN models for markets, with leakage-aware validation.
+
+## About this repository
+
+The workshop slides, lab notebooks and datasets belong to NVIDIA and are licensed to participants, so they are not redistributed here. This repository holds the certificate, a summary of the curriculum and the one-page synthesis image. The image is drawn from `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, needs Chrome).
+
+NVIDIA, NeMo, TensorRT and Triton are trademarks of NVIDIA Corporation. The certificate is issued by NVIDIA; repository text and tooling are MIT-licensed.

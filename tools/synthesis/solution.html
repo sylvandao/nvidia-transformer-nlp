@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Transformer NLP synthesis</title>
+<!-- Rendered to assets/solution_{en,vi}.png by tools/render_synthesis.py (1600x1030 CSS px at 2x). -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font: 17px/1.45 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #191919; -webkit-font-smoothing: antialiased; }
+  #sheet { width: 1600px; height: 1030px; padding: 34px 48px 40px; position: relative; overflow: hidden; }
+  .eyebrow { font-size: 15px; font-weight: 700; color: #4e8a00; letter-spacing: .02em; margin: 0 0 6px; }
+  h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 6px; line-height: 1.15; }
+  .sub { font-size: 18px; color: #5c5c5c; margin: 0 0 20px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .step-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .dot { width: 38px; height: 38px; border-radius: 50%; background: #257de0; color: #fff; font-weight: 700; font-size: 19px; display: grid; place-items: center; flex: none; }
+  .arrow { flex: 1; height: 2px; background: #c8c8c8; position: relative; margin-right: -14px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid #c8c8c8; }
+  .step h2 { font-size: 22px; margin: 0; letter-spacing: -.01em; line-height: 1.2; }
+  .rowlabel { font-size: 14px; font-weight: 700; color: #5c5c5c; margin: 12px 0 6px; }
+  .plain { background: #e6f0fc; border-radius: 12px; padding: 12px 16px; font-size: 16.5px; height: 112px; line-height: 1.4; }
+  .hood { border: 1.5px solid #cfcfcf; border-radius: 12px; padding: 11px 16px; font-size: 14.5px; height: 150px; }
+  .hood p { margin: 0 0 5px; line-height: 1.32; }
+  hr { border: 0; border-top: 1px solid #e3e3de; margin: 20px 0 16px; }
+  .bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; }
+  .bottom h3 { font-size: 22px; margin: 0 0 12px; letter-spacing: -.01em; }
+  .note { font-size: 15px; color: #3d3d3d; margin: 8px 0 0; line-height: 1.4; }
+  .finds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .find { border: 1.5px solid #cfcfcf; border-radius: 12px; padding: 9px 14px; height: 140px; }
+  .find b { display: block; font-size: 23px; letter-spacing: -.01em; color: #1b64be; line-height: 1.2; }
+  .find span { font-size: 14.5px; display: block; line-height: 1.36; margin-top: 4px; }
+  .find.cert { border-color: #76b900; background: #f4fae9; }
+  .find.cert b { color: #3f6f00; }
+  .foot { position: absolute; left: 48px; right: 48px; bottom: 14px; font-size: 13px; color: #8a8a8a; }
+  svg text { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="sheet">
+  <p class="eyebrow" data-k="eyebrow">NVIDIA Deep Learning Institute · Certificate of Competency · December 2024</p>
+  <h1 data-k="title">Transformer-based NLP, from self-attention to a live inference server</h1>
+  <p class="sub" data-k="sub">Building Transformer-Based Natural Language Processing Applications: an 8-hour NVIDIA DLI workshop with a skills-based coding assessment, run on a GPU-accelerated cloud server.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-top"><div class="dot">1</div><div class="arrow"></div></div>
+      <h2 data-k="s1">Open up the Transformer</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p1">See how attention lets every word weigh every other word, the building block behind modern language models.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h1"><p>Transformer built in PyTorch</p><p>Self-attention matrix computed by hand</p><p>Multi-head attention, encoder-decoder</p><p>English → German with a pretrained model</p></div>
+    </div>
+    <div class="step">
+      <div class="step-top"><div class="dot">2</div><div class="arrow"></div></div>
+      <h2 data-k="s2">Self-supervision and BERT</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p2">Understand why models pre-trained on huge amounts of unlabelled text transfer so well to new tasks.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h2"><p>Masked-language-model pre-training</p><p>BERT, Megatron and LLM variants</p><p>Domain-specific checkpoints</p><p>NVIDIA NeMo neural modules</p></div>
+    </div>
+    <div class="step">
+      <div class="step-top"><div class="dot">3</div><div class="arrow"></div></div>
+      <h2 data-k="s3">Fine-tune for real tasks</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p3">Adapt one pretrained model to sort medical abstracts by topic and to find disease names inside sentences.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h3"><p>Text classification of abstracts</p><p>Named-entity recognition: diseases</p><p>Accuracy lifted by domain models</p><p>PyTorch, pandas, NeMo</p></div>
+    </div>
+    <div class="step">
+      <div class="step-top"><div class="dot">4</div></div>
+      <h2 data-k="s4">Deploy for live inference</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p4">Turn the trained model into a fast service that any application can call, and measure how it performs.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h4"><p>Export the NER model to ONNX</p><p>Optimise it with TensorRT</p><p>Serve it on Triton Inference Server</p><p>Query from a client, check performance</p></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="bottom">
+    <div>
+      <h3 data-k="b1">One pretrained encoder, two task heads, one inference server</h3>
+      <svg width="760" height="250" viewBox="0 0 760 250" id="flow"></svg>
+      <p class="note" data-k="note">Pre-training does the heavy lifting once; each task adds only a small head. Export and TensorRT optimisation then make the same model fast enough to serve live.</p>
+    </div>
+    <div>
+      <h3 data-k="b2">Proof of competency</h3>
+      <div class="finds">
+        <div class="find cert"><b data-k="f1b">Certificate</b><span data-k="f1">NVIDIA DLI Certificate of Competency, awarded to Tung Dao on 26 December 2024.</span></div>
+        <div class="find"><b data-k="f2b">Coding test</b><span data-k="f2">Skills-based assessment: build an NLP task with a neural-module pipeline and training, plus concept questions.</span></div>
+        <div class="find"><b data-k="f3b">8 hours</b><span data-k="f3">Hands-on labs on a dedicated GPU-accelerated cloud server, level: technical, advanced.</span></div>
+        <div class="find"><b data-k="f4b">Verifiable</b><span data-k="f4">Certification ID HNF0xrWARqCvzohGQEeV_Q, checkable on learn.nvidia.com.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot" data-k="foot">Course outline from NVIDIA DLI (course C-FX-03). Course materials belong to NVIDIA and are not redistributed here.</div>
+</div>
+<script>
+const VI = {
+  eyebrow: 'NVIDIA Deep Learning Institute · Chứng chỉ Năng lực · Tháng 12/2024',
+  title: 'NLP dựa trên Transformer, từ self-attention đến máy chủ suy luận trực tiếp',
+  sub: 'Building Transformer-Based Natural Language Processing Applications: khoá học NVIDIA DLI 8 giờ có bài đánh giá lập trình, chạy trên máy chủ đám mây có GPU.',
+  s1: 'Mổ xẻ Transformer', s2: 'Tự giám sát và BERT', s3: 'Tinh chỉnh cho bài toán thật', s4: 'Triển khai suy luận trực tiếp',
+  plain: 'Nói đơn giản', hood: 'Bên trong',
+  p1: 'Thấy cách cơ chế attention cho mỗi từ cân nhắc mọi từ khác, nền móng của các mô hình ngôn ngữ hiện đại.',
+  p2: 'Hiểu vì sao mô hình được tiền huấn luyện trên lượng lớn văn bản không gán nhãn lại chuyển giao tốt sang bài toán mới.',
+  p3: 'Điều chỉnh một mô hình tiền huấn luyện để phân loại tóm tắt y khoa theo chủ đề và tìm tên bệnh trong câu.',
+  p4: 'Biến mô hình đã huấn luyện thành dịch vụ nhanh mà ứng dụng nào cũng gọi được, và đo hiệu năng của nó.',
+  h1: '<p>Tự dựng Transformer bằng PyTorch</p><p>Tự tính ma trận self-attention</p><p>Multi-head attention, encoder-decoder</p><p>Dịch Anh → Đức bằng mô hình có sẵn</p>',
+  h2: '<p>Tiền huấn luyện masked language model</p><p>BERT, Megatron và các biến thể LLM</p><p>Checkpoint chuyên ngành</p><p>Neural module của NVIDIA NeMo</p>',
+  h3: '<p>Phân loại văn bản tóm tắt</p><p>Nhận dạng thực thể: tên bệnh</p><p>Tăng độ chính xác bằng mô hình chuyên ngành</p><p>PyTorch, pandas, NeMo</p>',
+  h4: '<p>Xuất mô hình NER sang ONNX</p><p>Tối ưu bằng TensorRT</p><p>Phục vụ trên Triton Inference Server</p><p>Gọi từ client, kiểm tra hiệu năng</p>',
+  b1: 'Một encoder tiền huấn luyện, hai đầu tác vụ, một máy chủ suy luận',
+  note: 'Tiền huấn luyện làm phần việc nặng một lần; mỗi tác vụ chỉ thêm một đầu nhỏ. Xuất mô hình và tối ưu TensorRT giúp chính mô hình đó đủ nhanh để phục vụ trực tiếp.',
+  b2: 'Bằng chứng năng lực',
+  f1b: 'Chứng chỉ', f1: 'Chứng chỉ Năng lực NVIDIA DLI, cấp cho Tung Dao ngày 26/12/2024.',
+  f2b: 'Bài thi lập trình', f2: 'Đánh giá kỹ năng: xây dựng một bài toán NLP với pipeline neural module và huấn luyện, kèm câu hỏi khái niệm.',
+  f3b: '8 giờ', f3: 'Thực hành trên máy chủ đám mây có GPU riêng, cấp độ kỹ thuật nâng cao.',
+  f4b: 'Kiểm chứng được', f4: 'Mã chứng chỉ HNF0xrWARqCvzohGQEeV_Q, tra cứu trên learn.nvidia.com.',
+  foot: 'Đề cương khoá học theo NVIDIA DLI (khoá C-FX-03). Tài liệu khoá học thuộc về NVIDIA và không được phân phối lại ở đây.',
+};
+const vi = new URLSearchParams(location.search).get('lang') === 'vi';
+if (vi) {
+  document.documentElement.lang = 'vi';
+  document.querySelectorAll('[data-k]').forEach((el) => { if (VI[el.dataset.k]) el.innerHTML = VI[el.dataset.k]; });
+}
+// Flow diagram: tokens -> encoder -> two heads -> ONNX -> TensorRT -> Triton -> client
+(function () {
+  const L = vi ? {
+    tok: 'Câu đầu vào', enc: 'Encoder BERT', encs: 'tiền huấn luyện', cls: 'Đầu [CLS]', clss: 'chủ đề tóm tắt', ner: 'Đầu theo token', ners: 'tên bệnh: B / I / O',
+    onnx: 'ONNX', trt: 'TensorRT', tri: 'Triton', app: 'Ứng dụng', train: 'huấn luyện (NeMo)', serve: 'triển khai',
+  } : {
+    tok: 'Input text', enc: 'BERT encoder', encs: 'pretrained', cls: '[CLS] head', clss: 'abstract topic', ner: 'Token head', ners: 'disease: B / I / O',
+    onnx: 'ONNX', trt: 'TensorRT', tri: 'Triton', app: 'Client app', train: 'train (NeMo)', serve: 'deploy',
+  };
+  const BLUE = '#257de0', SOFT = '#e6f0fc', GREEN = '#76b900', GSOFT = '#f4fae9', INK = '#191919', INK2 = '#666', LINE = '#c8c8c8';
+  const box = (x, y, w, h, t, s, fill, stroke) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
+    + `<text x="${x + w / 2}" y="${y + (s ? h / 2 - 8 : h / 2)}" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="700" fill="${INK}">${t}</text>`
+    + (s ? `<text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="${INK2}">${s}</text>` : '');
+  const arrow = (x1, y1, x2, y2) => {
+    const a = Math.atan2(y2 - y1, x2 - x1), ex = x2 - 8 * Math.cos(a), ey = y2 - 8 * Math.sin(a);
+    return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${LINE}" stroke-width="2"/>`
+      + `<path d="M${x2},${y2} l-9,-5 v10 z" transform="rotate(${a * 180 / Math.PI},${x2},${y2})" fill="${LINE}"/>`;
+  };
+  let s = '';
+  s += box(0, 92, 110, 56, L.tok, '', '#fff', LINE);
+  s += arrow(110, 120, 140, 120);
+  s += box(140, 80, 140, 80, L.enc, L.encs, SOFT, BLUE);
+  s += arrow(280, 105, 320, 52) + arrow(280, 135, 320, 188);
+  s += box(320, 22, 150, 60, L.cls, L.clss, '#fff', BLUE);
+  s += box(320, 158, 150, 60, L.ner, L.ners, '#fff', BLUE);
+  s += `<text x="395" y="122" text-anchor="middle" font-size="13" fill="${INK2}" dominant-baseline="middle">${L.train}</text>`;
+  s += arrow(470, 188, 505, 188);
+  s += box(505, 166, 70, 44, L.onnx, '', GSOFT, GREEN);
+  s += arrow(575, 188, 600, 188);
+  s += box(600, 166, 80, 44, L.trt, '', GSOFT, GREEN);
+  s += arrow(640, 166, 640, 128);
+  s += box(590, 84, 100, 44, L.tri, '', GSOFT, GREEN);
+  s += arrow(640, 84, 640, 52);
+  s += box(590, 8, 100, 44, L.app, '', '#fff', LINE);
+  s += `<text x="705" y="140" font-size="13" fill="${INK2}" dominant-baseline="middle">${L.serve}</text>`;
+  document.getElementById('flow').innerHTML = s;
+})();
+</script>
+</body>
+</html>
