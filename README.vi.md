@@ -1,6 +1,6 @@
 # Xây dựng ứng dụng NLP dựa trên Transformer · NVIDIA DLI
 
-[English](README.md) · **Tiếng Việt** · **[✓ Kiểm chứng chứng chỉ](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Chứng chỉ PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf)
+[English](README.md) · **Tiếng Việt** · **[✓ Kiểm chứng chứng chỉ](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Chứng chỉ PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf) · [Notebook & slide](workshop/README.vi.md)
 
 Khoá học có đánh giá của NVIDIA Deep Learning Institute, đã hoàn thành, đi qua toàn bộ vòng đời của một mô hình ngôn ngữ Transformer. Khoá học giải thích cơ chế self-attention và vì sao tiền huấn luyện tự giám sát chuyển giao tốt. Một encoder BERT tiền huấn luyện được tinh chỉnh cho phân loại văn bản và nhận dạng thực thể có tên, rồi được xuất, tối ưu bằng TensorRT và phục vụ trực tiếp trên Triton Inference Server.
 
@@ -30,7 +30,7 @@ Dòng "Access Expires 2027-06-01" trên chứng chỉ là thời hạn truy cậ
 | **3 · Suy luận và triển khai** | Chuẩn bị mô hình để triển khai · tối ưu bằng NVIDIA TensorRT · triển khai trên NVIDIA Triton Inference Server và kiểm tra từ client |
 | **Đánh giá** | Bài thi lập trình và trắc nghiệm, đạt để nhận chứng chỉ |
 
-Đề cương theo [trang khoá học chính thức](https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-03+V3).
+Notebook và slide của phần 2 và 3: **[workshop/](workshop/README.vi.md)**. Đề cương theo [trang khoá học chính thức](https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-03+V3).
 
 ## Kỹ năng thể hiện
 
@@ -51,6 +51,6 @@ Dòng "Access Expires 2027-06-01" trên chứng chỉ là thời hạn truy cậ
 
 ## Về kho mã này
 
-Slide, notebook thực hành và dữ liệu của khoá học thuộc về NVIDIA và chỉ cấp phép cho học viên, nên không được phân phối lại ở đây. Kho mã này gồm chứng chỉ, tóm tắt chương trình học và hình tổng hợp một trang. Hình được vẽ từ `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, cần Chrome).
+Kho mã này gồm chứng chỉ, tóm tắt chương trình học, notebook thực hành và slide trong [`workshop/`](workshop/README.vi.md), cùng hình tổng hợp một trang. Tài liệu khoá học © NVIDIA Deep Learning Institute; ghi công ở [`workshop/README.vi.md`](workshop/README.vi.md). Hình được vẽ từ `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, cần Chrome).
 
 NVIDIA, NeMo, TensorRT và Triton là nhãn hiệu của NVIDIA Corporation. Chứng chỉ do NVIDIA cấp; văn bản và công cụ trong kho mã theo giấy phép MIT.

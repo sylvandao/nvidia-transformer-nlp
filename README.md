@@ -1,6 +1,6 @@
 # Building Transformer-Based NLP Applications · NVIDIA DLI
 
-**English** · [Tiếng Việt](README.vi.md) · **[✓ Verify the certificate](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Certificate PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf)
+**English** · [Tiếng Việt](README.vi.md) · **[✓ Verify the certificate](https://learn.nvidia.com/certificates?id=HNF0xrWARqCvzohGQEeV_Q)** · [Certificate PDF](certificate/nvidia-dli-transformer-nlp-certificate.pdf) · [Lab notebooks & slides](workshop/)
 
 A completed, assessed NVIDIA Deep Learning Institute workshop on the full life of a Transformer language model: how self-attention works, why self-supervised pre-training transfers, how one pretrained BERT encoder is fine-tuned for text classification and named-entity recognition, and how the result is exported, optimised with TensorRT and served live on Triton Inference Server.
 
@@ -30,7 +30,7 @@ The "Access Expires 2027-06-01" tag printed on the certificate refers to access 
 | **3 · Inference and deployment** | Prepare the model for deployment · optimise it with NVIDIA TensorRT · deploy it on NVIDIA Triton Inference Server and test it from a client |
 | **Assessment** | Coding assessment and multiple-choice questions, passed for the certificate |
 
-Outline as published on the [official course page](https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-03+V3).
+Notebooks and slides for parts 2 and 3: **[workshop/](workshop/)**. Outline as published on the [official course page](https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-03+V3).
 
 ## Skills on show
 
@@ -51,6 +51,6 @@ Outline as published on the [official course page](https://learn.nvidia.com/cour
 
 ## About this repository
 
-The workshop slides, lab notebooks and datasets belong to NVIDIA and are licensed to participants, so they are not redistributed here. This repository holds the certificate, a summary of the curriculum and the one-page synthesis image. The image is drawn from `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, needs Chrome).
+This repository holds the certificate, a summary of the curriculum, the workshop's lab notebooks and slides in [`workshop/`](workshop/), and the one-page synthesis image. Workshop materials © NVIDIA Deep Learning Institute; credits are in [`workshop/README.md`](workshop/README.md). The image is drawn from `tools/synthesis/solution.html` (`python tools/render_synthesis.py`, needs Chrome).
 
 NVIDIA, NeMo, TensorRT and Triton are trademarks of NVIDIA Corporation. The certificate is issued by NVIDIA; repository text and tooling are MIT-licensed.
